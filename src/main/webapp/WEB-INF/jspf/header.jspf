@@ -1,0 +1,58 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${pageTitle}"/> | Courier Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${ctx}/assets/css/style.css">
+  <script src="${ctx}/assets/js/app.js" defer></script>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="wrap bar">
+    <a class="brand" href="${ctx}/index.jsp" aria-label="Courier Management System home">
+      <span class="brand-box">CMS</span>
+      <span class="brand-text">Courier<br>Management</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav" aria-label="Main">
+      <c:choose>
+        <c:when test="${not empty sessionScope.userId and sessionScope.role == 'ADMIN'}">
+          <a href="${ctx}/admin/dashboard" class="${pageNav == 'admin-home' ? 'active' : ''}">Overview</a>
+          <a href="${ctx}/admin/shipments" class="${pageNav == 'admin-ship' ? 'active' : ''}">All shipments</a>
+          <a href="${ctx}/admin/customers" class="${pageNav == 'admin-cust' ? 'active' : ''}">Customers</a>
+          <a href="${ctx}/track" class="${pageNav == 'track' ? 'active' : ''}">Track</a>
+        </c:when>
+        <c:when test="${not empty sessionScope.userId}">
+          <a href="${ctx}/app/dashboard" class="${pageNav == 'home' ? 'active' : ''}">Dashboard</a>
+          <a href="${ctx}/app/book" class="${pageNav == 'book' ? 'active' : ''}">Book a courier</a>
+          <a href="${ctx}/app/shipments" class="${pageNav == 'ship' ? 'active' : ''}">My shipments</a>
+          <a href="${ctx}/track" class="${pageNav == 'track' ? 'active' : ''}">Track</a>
+        </c:when>
+        <c:otherwise>
+          <a href="${ctx}/index.jsp" class="${pageNav == 'index' ? 'active' : ''}">Home</a>
+          <a href="${ctx}/track" class="${pageNav == 'track' ? 'active' : ''}">Track a parcel</a>
+          <a href="${ctx}/login.jsp" class="${pageNav == 'login' ? 'active' : ''}">Log in</a>
+          <a href="${ctx}/register.jsp" class="btn btn-sm">Create account</a>
+        </c:otherwise>
+      </c:choose>
+      <c:if test="${not empty sessionScope.userId}">
+        <span class="who"><c:out value="${sessionScope.fullName}"/></span>
+        <form class="inline" action="${ctx}/logout" method="post">
+          <button type="submit" class="btn btn-sm btn-ghost">Log out</button>
+        </form>
+      </c:if>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<c:if test="${not empty sessionScope.flash}">
+  <div class="flash" role="status"><c:out value="${sessionScope.flash}"/></div>
+  <c:remove var="flash" scope="session"/>
+</c:if>
+</div>
